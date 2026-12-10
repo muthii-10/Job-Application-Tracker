@@ -1,96 +1,81 @@
-# \# Job Application Tracker
+# Job Application Tracker
 
-# 
+A Google Sheet-based job application tracker with a responsive web dashboard built using Google Apps Script. Your application data stays in your own Google Sheet.
 
-# A Google Sheet that stores your job applications, plus a small web dashboard (Google Apps Script) for adding and updating them from any device. Your data stays in your own Sheet.
+## Features
 
-# 
+- Add applications and update their status
+- View status counts and active applications
+- Search by company or role
+- Filter applications by status
+- Track source, CV version, next step, and follow-up date
+- Highlight overdue follow-ups
+- Use the dashboard on desktop or mobile
 
-# \## Features
+## Project Files
 
-# 
+| File | Purpose |
+| --- | --- |
+| `Code.gs` | Apps Script backend that reads and updates the Sheet |
+| `Index.html` | Web dashboard served by Apps Script |
+| `Job Application Tracker - Template.xlsx` | Excel template for the expected Sheet structure |
+| `README.md` | Setup and usage instructions |
 
-# \- Add applications and update their status from a simple dashboard
+## Setup
 
-# \- Status counts, search and a filter by status
+1. Open or create the Google Sheet you want to use as the tracker.
+2. Add an `Applications` tab and use the column layout shown below.
+3. Open **Extensions → Apps Script**.
+4. Replace the contents of `Code.gs` with the contents of this project's `Code.gs`.
+5. Choose **New → HTML** and name the file `Index`. Replace its contents with this project's `Index.html`.
+6. Select **Deploy → New deployment**, choose **Web app**, and configure:
+   - **Execute as:** Me
+   - **Who has access:** Only myself
+7. Click **Deploy** and authorize the app.
 
-# \- Source, CV version and follow-up date for each application
+Google may show an **unverified app** warning for your personal Apps Script project:
 
-# \- Overdue follow-ups turn red
+1. Select **Advanced**.
+2. Select **Go to project**.
+3. Select **Allow**.
 
-# \- Works on desktop and phone
+Open the Web app URL, which ends in `/exec`, and bookmark it.
 
-# 
+After changing the Apps Script code, redeploy it with:
 
-# \## Files
+**Deploy → Manage deployments → Edit → New version**
 
-# 
+## Sheet Layout
 
-# | File | Purpose |
+The `Applications` tab must keep these columns in this exact order:
 
-# | --- | --- |
+| Column | Header |
+| --- | --- |
+| A | Company |
+| B | Role |
+| C | Date applied |
+| D | Status |
+| E | Job link |
+| F | Next step |
+| G | Notes |
+| H | Source |
+| I | CV version |
+| J | Follow-up date |
 
-# | `Code.gs` | Backend: reads and writes the Sheet |
+Supported statuses:
 
-# | `Index.html` | Dashboard page served by Apps Script |
+- Wishlist
+- Applied
+- Screening
+- Interview
+- Offer
+- Rejected
 
-# | Template Sheet | The Applications and Summary tabs the code expects |
+If you rename the `Applications` tab, update the `SHEET` value at the top of `Code.gs`. Do not reorder columns A through J.
 
-# 
+## Usage Notes
 
-# \## Setup
-
-# 
-
-# 1\. Open the tracker Sheet and go to \*\*Extensions → Apps Script\*\*.
-
-# 2\. Paste the contents of `Code.gs` into the `Code` file.
-
-# 3\. Add an HTML file named exactly `Index` and paste in `Index.html`. Save.
-
-# 4\. Click \*\*Deploy → New deployment → Web app\*\*. Set \*\*Execute as\*\* to \*Me\* and \*\*Who has access\*\* to \*Only myself\*, then click Deploy.
-
-# 5\. Authorize the app. Google shows an "unverified app" warning because it is your own script. Choose \*\*Advanced\*\*, then \*\*Go to project\*\*, then \*\*Allow\*\*.
-
-# 6\. Open the Web app URL (it ends in `/exec`) and bookmark it.
-
-# 
-
-# After you change the code, redeploy with \*\*Deploy → Manage deployments → Edit → New version\*\*.
-
-# 
-
-# \## Sheet layout
-
-# 
-
-# The `Applications` tab must keep these columns in this order, starting in row 1:
-
-# 
-
-# | A | B | C | D | E | F | G | H | I | J |
-
-# | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
-# | Company | Role | Date applied | Status | Job link | Next step | Notes | Source | CV version | Follow-up date |
-
-# 
-
-# Statuses: Wishlist, Applied, Screening, Interview, Offer, Rejected.
-
-# 
-
-# If you rename the tab, change `SHEET` at the top of `Code.gs`. Do not reorder columns A to J.
-
-# 
-
-# \## Notes
-
-# 
-
-# \- Open the dashboard through the Web app URL. Opening `Index.html` as a file will not work, because the `google` object only exists when Apps Script serves the page.
-
-# \- Edits made directly in the Sheet appear in the dashboard after you click \*\*Refresh\*\*.
-
-# \- If the Sheet changes while the dashboard is open, a change from the dashboard is refused with "The sheet changed. Refresh and try again", so it never lands on the wrong row.
+- Open the dashboard through the Web app `/exec` URL. Opening `Index.html` directly will not work because the `google` object is provided only by Apps Script.
+- Direct edits made in the Sheet are displayed after selecting **Refresh** in the dashboard.
+- A dashboard update is rejected if the Sheet has changed since the row was loaded. Refresh and try again to prevent updates from landing on the wrong row.
 
